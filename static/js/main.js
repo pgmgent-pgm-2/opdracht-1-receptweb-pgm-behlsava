@@ -6,6 +6,7 @@ const recipeApp = {
   initialize() {
     // this.buildServer();
     this.cacheElements();
+    this.registerListeners();
     this.fetchData(this.API_URL, 'pasta');
   },
 
@@ -20,11 +21,26 @@ const recipeApp = {
 
   cacheElements() {
     this.$recipeList = document.getElementById('recipe-list');
+    this.$searchButton = document.querySelector('#search-form button');
+    this.$searchForm = document.getElementById('search-form');
+  },
+
+  registerListeners() {
+    this.$searchButton.addEventListener('click', event => {
+      event.preventDefault();
+      this.handleFormSubmit(this.$searchForm);
+    });
+  },
+
+  handleFormSubmit($form) {
+    const formData = new FormData($form);
+    const query = formData.get('query');
+    this.fetchData(this.API_URL, query);
   },
 
   async fetchData(url, query) {
     try {
-      const response = await fetch(`${url}/?query=${query}`, {
+      const response = await fetch(`${url}/?query=${query}&offset=100`, {
         method: 'GET',
         headers: {
           'X-Api-Key': `${this.API_KEY}`,
@@ -47,8 +63,6 @@ const recipeApp = {
   },
 
   renderData(data) {
-    console.log(data);
-
     this.$recipeList.innerHTML = '';
 
     data.forEach(item => {
