@@ -1,19 +1,36 @@
 const recipeApp = {
+  PORT: 3000,
   API_KEY: 'zs5EAqB1gMnWikU9fBt0Bw==WynePIaUa8oh9h8W',
-  API_URL: 'https://jsonplaceholder.typicode.com/users',
+  API_URL: 'https://api.api-ninjas.com/v1/recipe',
 
   initialize() {
+    // this.buildServer();
     this.cacheElements();
-    this.fetchData(this.API_URL);
+    this.fetchData(this.API_URL, 'pasta');
+  },
+
+  buildServer() {
+    const express = require('express');
+    const app = express();
+
+    app.listen(this.PORT, () => {
+    console.log('Startup of server complete.');
+    });
   },
 
   cacheElements() {
     this.$recipeList = document.getElementById('recipe-list');
   },
 
-  async fetchData(url) {
+  async fetchData(url, query) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(`${url}/?query=${query}`, {
+        method: 'GET',
+        headers: {
+          'X-Api-Key': `${this.API_KEY}`,
+          'Content-Type': 'application/json'
+        }
+      });
   
       if (response.status === 200) {
         const data = await response.json();
@@ -36,10 +53,10 @@ const recipeApp = {
 
     data.forEach(item => {
       const $listItem = document.createElement('li');
-      $listItem.textContent = item.name;
+      $listItem.textContent = item.title;
       this.$recipeList.appendChild($listItem);
     });
-  }
+  },
 };
 
 (() => {
