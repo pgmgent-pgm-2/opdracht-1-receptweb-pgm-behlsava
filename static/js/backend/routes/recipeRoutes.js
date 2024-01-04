@@ -1,13 +1,13 @@
 (() => {
   const express = require('express');
   const router = express.Router();
-  const controller = require('../controllers/recipeController');
+  const { getRecipes, addRecipe, editRecipe, removeRecipe } = require('../controllers/recipeController');
 
-  router.get('/recipes', controller.getRecipes);
-  router.post('/recipes', controller.addRecipe);
-  router.put('/recipes/:id', controller.editRecipe);
-  router.patch('/recipes/:id', controller.editRecipe);
-  router.delete('/recipes/:id', controller.removeRecipe);
+  router.get('/recipes', getRecipes);
+  router.post('/recipes', addRecipe);
+  router.put('/recipes/:id', editRecipe);
+  router.patch('/recipes/:id', editRecipe);
+  router.delete('/recipes/:id', removeRecipe);
 
   module.exports = router;
 })();

@@ -79,17 +79,36 @@ async function editObjectInJSONFile(request, response) {
     let matchingIndex = await findObjectIndexInJSONFile(request, response);
     let matchingItem = await findObjectInJSONFile(request, response);
 
-    if (matchingItem === null || matchingItem === undefined) {
-      throw new Error("Could not find recipe.");
-    } else {
-      matchingItem = {
-        ...request.body
-      };
-      parsedData.splice(matchingIndex, 1, matchingItem);
+    switch (request.method) {
+      case "PUT":
+        if (matchingIndex === -1) {
+          parsedData.push({
+            id: generateUUID(),
+            ...request.body,
+          });
+          response.send(`Added new recipe: ${request.body.title}`);
+        } else {
+          parsedData.splice(matchingIndex, 1, {
+            id: getIDFromRequestParameter(request, response),
+            ...request.body,
+          });
+          response.send(`Updated recipe: ${request.body.title}`);
+        }
+        break;
+      case "PATCH":
+        if (matchingIndex === -1) {
+          throw new Error('Could not find recipe.');
+        } else {
+          parsedData.splice(matchingIndex, 1, {
+            id: matchingItem.id,
+            ...request.body,
+          });
+          response.send(`Updated recipe: ${request.body.title}`);
+        }
+        break;
     }
 
     writeParsedDataToJSONFile(parsedData, recipeFilePath, request, response);
-    response.send(`Updated recipe: ${request.body.title}`);
   } catch (error) {
     response.status(500).json({
       message: error.message,
