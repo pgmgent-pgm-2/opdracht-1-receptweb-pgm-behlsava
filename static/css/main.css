@@ -5,17 +5,31 @@ html {
   background-color: #FC6464;
 }
 
-h1 {
+h1,
+h3 {
   background-color: #FBCFBF;
   text-align: center;
   margin: 0;
   padding: 0.5rem;
 }
 
+h2 {
+  text-align: center;
+  background-color: #FC6464;
+  color: #FBCFBF;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+}
+
 h1,
-nav ul,
+h3,
 footer p {
   color: #FC6464;
+}
+
+h3 {
+  background: none;
+  font-size: 1.3rem;
 }
 
 a {
@@ -32,6 +46,8 @@ body > header {
   justify-content: space-between;
   align-items: center;
   padding: 2rem 4rem;
+  position: sticky;
+  top: 0;
 }
 
 @media (max-width: 900px) {
@@ -54,6 +70,25 @@ button {
 button {
   background-color: #FC6464;
   border: none;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.mxw-1300px {
+  max-width: 81.25rem;
+  width: 62.5rem;
+}
+
+@media (min-width: 320px) and (max-width: 1300px) {
+  .mxw-1300px {
+    max-width: auto;
+    width: auto;
+  }
 }
 
 .logo-container {
@@ -94,12 +129,69 @@ button {
   border: none;
 }
 
-.recipes-container {
+/* .recipes-container {
   display: grid;
   grid-template-rows: repeat(5, 1fr);
   gap: 1rem;
   background-color: #FC9762;
   padding: 1rem;
+} */
+
+.recipes-container {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: #FC9762;
+  padding: 1rem;
+}
+
+.recipes-container a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #FBCFBF;
+  width: 15vw;
+  min-width: 10rem;
+  min-height: 15vw;
+  margin: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  h3 {
+    font-size: 1.1rem;
+  }
+  .recipes-container a {
+    margin: 0 1rem;
+  }
+}
+
+.recipes-container * {
+  border-radius: 1rem;
+}
+
+.recipes-container a:hover {
+  background-color: #FC6464;
+  color: #FBCFBF;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.recipes-container a:hover,
+.recipes-container a:hover * {
+  color: #FBCFBF;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.recipes-container a p {
+  font-size: 1rem;
+  color: #FC6464;
+  font-style: italic;
+  margin-bottom: 0;
 }
 
 body > footer {
@@ -113,16 +205,4 @@ body > footer {
 
 footer p {
   margin: 0;
-}
-
-.flex-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.mxw-1300px {
-  max-width: 81.25rem;
-  width: 62.5rem;
 }

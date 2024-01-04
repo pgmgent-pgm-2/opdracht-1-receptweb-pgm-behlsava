@@ -3,9 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="static/css/reset.css" />
+    <link rel="stylesheet" href="static/css/main.css" />
+    <title>ReceptWeb</title>
 </head>
 <body>
-    
+    <!-- HEADER -->
+    <header>
+        <section class="logo-container">
+          <a href="index.html" class="logo"
+            ><img src="static/media/images/logo.png" alt="ReceptWeb logo" />
+          </a>
+          <strong>Recept<em>Web</em></strong>
+        </section>
+        <form id="search-form">
+          <input type="text" placeholder="Search recipe..." name="query"/>
+          <button>Search</button>
+        </form>
+      </header>
+  
+      <!-- MAIN -->
+      <main class="flex-container">
+        <section class="mxw-1300px">
+        </section>
+      </main>
+  
+      <!-- FOOTER -->
+      <footer>
+        <p>
+          Arteveldehogeschool 2023
+        </p>
+        <p>&copy; Behlül Savaskurt</p>
+      </footer>
+      <script src="./static/js/main.js"></script>
 </body>
 </html>
