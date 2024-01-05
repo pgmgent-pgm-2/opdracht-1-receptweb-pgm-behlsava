@@ -20,19 +20,38 @@
         </a>
         <strong>Recept<em>Web</em></strong>
       </section>
-      <form id="search-form">
-        <input type="text" placeholder="Search recipe..." name="query" />
-        <button>Search</button>
-      </form>
+      <ul class="nav-list">
+        <li>
+          <form id="search-form">
+            <input type="text" placeholder="Search recipe..." name="query" />
+            <button id="search-button" class="button--red">Search</button>
+          </form>
+        </li>
+        <li>
+          <button class="button--purple" id="add-button">Add recipe</button>
+        </li>
+      </ul>
     </header>
 
     <!-- MAIN -->
     <main class="flex-container">
+      <section class="add-form-modal hidden">
+        <button id="add-modal-close-button">&times;</button>
+        <form id="add-form">
+          <h2>Enter details</h2>
+          <input type="text" name="title" placeholder="Dish name">
+          <input type="text" name="servings" placeholder="# of servings">
+          <textarea name="ingredients" placeholder="Ingredients" rows="3"></textarea>
+          <textarea name="instructions" placeholder="Instructions" rows="3"></textarea>
+          <button id="add-form-button" class="button--red">Add</button>
+        </form>
+      </section>
+      <section id="overlay hidden"></section>
       <section>
         <h1>Get Cooking!</h1>
-        <section id="recipe-list" class="recipes-container mxw-1300px">
+        <ul id="recipe-list" class="recipes-container mxw-1300px">
           <h2 class="loading">Loading...</h2>
-        </section>
+        </ul>
       </section>
     </main>
 
@@ -41,6 +60,6 @@
       <p>Arteveldehogeschool 2023</p>
       <p>&copy; Behlül Savaskurt</p>
     </footer>
-    <script src="./static/js/frontend/main.js"></script>
+    <script type="module" src="./static/js/frontend/main.js"></script>
   </body>
 </html>

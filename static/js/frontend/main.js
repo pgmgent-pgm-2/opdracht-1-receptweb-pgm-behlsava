@@ -1,102 +1,124 @@
-const recipeApp = {
-  PORT: 3000,
-  API_URL: `http://localhost:${this.PORT}/api/recipes`,
+import { renderData } from "./rendering.js";
 
-  initialize() {
-    this.cacheElements();
-    this.getRecipes(this.API_URL, 'all', 100);
-    this.registerListeners();
-  },
+const PORT = 3000;
+const API_URL = `http://localhost:${PORT}/api/recipes`;
+const $recipeList = document.getElementById("recipe-list");
+const $searchForm = document.getElementById("search-form");
+const $searchButton = document.querySelector("#search-form button");
+const $openModalButton = document.querySelector('#add-button');
+const $closeModalButton = document.querySelector('#add-modal-close-button');
+const $addForm = document.getElementById('add-form');
+const $addButton = document.getElementById('add-form-button');
+const $overlay = document.getElementById('overlay');
+const data = await fetchData(API_URL);
 
-  cacheElements() {
-    this.$recipeList = document.getElementById('recipe-list');
-    this.$searchButton = document.querySelector('#search-form button');
-    this.$searchForm = document.getElementById('search-form');
-  },
+function initialize() {
+  renderData($recipeList, data);
+  // getRecipesByQuery(API_URL, 'all', 100);
+  registerListeners();
+}
 
-  registerListeners() {
-    this.$searchButton.addEventListener('click', event => {
-      event.preventDefault();
-      this.handleSearchFormSubmit(this.$searchForm);
+function showForm() {
+
+}
+
+function handleSearchFormSubmit($form) {
+  const formData = new FormData($form);
+  const query = formData.get("query");
+  getDataByQuery(API_URL, query);
+}
+
+function handleAddFormSubmit($form) {
+  const formData = new FormData($form);
+  const data = {
+    title: formData.get('title'),
+    ingredients: formData.get('ingredients'),
+    servings: formData.get('servings'),
+    instructions: formData.get('instructions')
+  };
+  postData(data, API_URL);
+}
+
+async function fetchData(url) {
+  const response = await fetch(url, {
+    method: "GET",
+    // headers: {
+    //   "Content-Type": "application/json",
+    // },
+  });
+  const data = await response.json();
+  return data;
+}
+
+async function getDataByQuery(url, query, limit) {
+  try {
+    const response = await fetch(`${url}/?query=${query}&limit=${limit}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
-  },
 
-  handleSearchFormSubmit($form) {
-    const formData = new FormData($form);
-    const query = formData.get('query');
-    this.getRecipes(this.API_URL, query);
-  },
-
-  async getRecipes(url, query, limit) {
-    try {
-      const response = await fetch(`${url}/?query=${query}&limit=${limit}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-  
-      if (response.status === 200) {
-        const data = await response.json();
-        this.renderData(data);
-      } else {
-        throw new Error(`
+    if (response.status === 200) {
+      const data = await response.json();
+      renderData(this.$recipeList, data);
+    } else {
+      throw new Error(`
         Something went wrong.
         Errorcode: ${response.status}
         `);
-      }
-    } catch(error) {
-      console.error(error.message);
     }
-  },
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 
-  async postRecipe(recipe, url) {
-    try {
-      const response = await fetch(`${url}/${recipe.id}`, {
-        method: 'POST',
-        body: JSON.stringify(recipe),
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      if (response.status === 200) {
-        const data = await response.json();
-        alert(`Recipe added: ${data}`);
-        // code om te schrijven naar recipes.json
-      } else {
-        throw new Error(`
+async function postData(recipe, url) {
+  try {
+    const response = await fetch(`${url}`, {
+      method: "POST",
+      body: JSON.stringify(recipe),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (response.status === 200) {
+      const data = await response.json();
+      alert(`Recipe added: ${data}`);
+      // code om te schrijven naar recipes.json
+    } else {
+      throw new Error(`
         Something went wrong.
         Errorcode: ${response.status}
         `);
-      }
-    } catch(error) {
-      console.error(error.message);
-    } finally {
-      console.log(data);
     }
-    
-  },
+  } catch (error) {
+    console.error(error.message);
+  } finally {
+    console.log(data);
+  }
+}
 
-  renderData(data) {
-    this.$recipeList.innerHTML = '';
+function registerListeners() {
+  $searchButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    handleSearchFormSubmit($searchForm);
+  });
 
-    data.forEach(item => {
-      const $listItem = document.createElement('a');
-      const $itemTitle = document.createElement('h3');
-      const $servings = document.createElement('p');
+  $openModalButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    showForm();
+  });
 
-      $listItem.setAttribute('href', `detail.html`);
+  $closeModalButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeForm();
+  });
 
-      $itemTitle.textContent = item.title;
-      $servings.textContent = item.servings;
+  $addButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    handleAddFormSubmit($addForm);
+  });
+}
 
-      this.$recipeList.appendChild($listItem);
-      $listItem.appendChild($servings);
-      $listItem.appendChild($itemTitle);
-    });
-  },
-};
-
-(() => {
-  recipeApp.initialize();
-})();
+initialize();

@@ -4,7 +4,7 @@ const recipeFilePath = path.join("static", "data", "recipes.json");
 const { v4: generateUUID } = require("uuid");
 
 async function getIDFromRequestParameter(request, response) {
-  return { id } = request.params;
+  return { id } = await request.params;
 }
 
 async function parseDataFromJSONFile(request, response) {
@@ -30,8 +30,24 @@ async function writeParsedDataToJSONFile(data, path, request, response) {
 
 async function retrieveDataFromJSONFile(request, response) {
   try {
-    const data = await parseDataFromJSONFile(request, response);
-    return response.json(data);
+    const parsedData = await parseDataFromJSONFile(request, response);
+    return response.json(parsedData);
+  } catch (error) {
+    response.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+async function retrieveObjectFromJSONFileByID(request, response) {
+  try {
+    const matchingItem = await findObjectInJSONFile(request, response);
+
+    if (matchingItem) {
+      return response.json(matchingItem);
+    } else {
+      throw new Error('No item was found.');
+    }
   } catch (error) {
     response.status(500).json({
       message: error.message,
@@ -138,6 +154,7 @@ async function removeObjectInJSONFile(request, response) {
 
 module.exports = {
   retrieveDataFromJSONFile,
+  retrieveObjectFromJSONFileByID,
   addObjectToJSONFile,
   editObjectInJSONFile,
   removeObjectInJSONFile
