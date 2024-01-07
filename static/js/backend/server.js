@@ -20,5 +20,3 @@ const server = {
 (() => {
   server.initialize();
 })();
-
-module.exports = server;

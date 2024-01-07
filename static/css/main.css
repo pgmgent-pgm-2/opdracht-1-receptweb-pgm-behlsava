@@ -9,6 +9,7 @@ h1 {
   line-height: 150%;
   letter-spacing: 0.1rem;
   border: 2px solid #ffc671;
+  color: #FC6464;
 }
 
 h1,
@@ -28,7 +29,7 @@ h3 {
 
 h2 {
   text-align: center;
-  background-color: #FC6464;
+  background-color: #ff2929;
   color: #FBD9C2;
   border-radius: 1rem;
   padding: 0.5rem 1rem;
@@ -52,7 +53,7 @@ h2 {
   top: 0;
   left: 0;
   z-index: -1;
-  background-color: #FC6464;
+  background-color: #ff2929;
   border-radius: 1rem;
   animation: pulse 2s infinite cubic-bezier(0.755, 0.05, 0.855, 0.06);
 }
@@ -68,10 +69,9 @@ h2 {
   }
 }
 
-h1,
 h3,
 footer p {
-  color: #FC6464;
+  color: #fff;
 }
 
 h3 {
@@ -80,16 +80,21 @@ h3 {
 }
 
 a {
-  color: #FC6464;
+  color: #FBD9C2;
 }
 
 section {
   margin: 0;
 }
 
-ul {
+ul,
+li {
   margin: 0;
   padding: 0;
+}
+
+ul li {
+  list-style-type: none;
 }
 
 body > header {
@@ -322,13 +327,9 @@ button {
   }
 }
 
-/* .recipes-container {
-  display: grid;
-  grid-template-rows: repeat(5, 1fr);
-  gap: 1rem;
-  background-color: #FC9762;
-  padding: 1rem;
-} */
+/*
+RECIPES
+*/
 
 .recipes-container {
   display: flex;
@@ -345,14 +346,21 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #FBD9C2;
-  width: 40vw;
+  color: #fff;
+  background-color: #FC6464;
+  width: 20vw;
   min-width: 10rem;
   min-height: 15vw;
-  margin: 1rem 0;
+  margin: 0;
   padding: 0.5rem 0;
   text-align: center;
   border: 2px solid #ffc671;
+}
+
+@media (min-width: 1000px) {
+  h3 {
+    font-size: 1.25rem;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -369,22 +377,22 @@ button {
 }
 
 .recipes-container a:hover {
-  background-color: #FC6464;
-  color: #FBD9C2;
+  background-color: #ff2929;
+  color: #fff;
   cursor: pointer;
   text-decoration: none;
 }
 
 .recipes-container a:hover,
 .recipes-container a:hover * {
-  color: #FBD9C2;
+  color: #fff;
   cursor: pointer;
   text-decoration: none;
 }
 
 .recipes-container a p {
   font-size: 1rem;
-  color: #FC6464;
+  color: #fff;
   font-style: italic;
   margin-bottom: 0;
 }
