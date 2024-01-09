@@ -77,6 +77,14 @@ ul li {
   list-style-type: none;
 }
 
+form {
+  margin: 0;
+}
+
+textarea {
+  margin-bottom: 0;
+}
+
 header {
   padding: 2rem 4rem;
   position: sticky;
@@ -107,6 +115,7 @@ footer {
 
 footer p {
   color: #FC6464;
+  margin: 0 auto;
 }
 
 input:not([type=checkbox],[type=radio]),
@@ -270,42 +279,47 @@ button {
   }
 }
 
-/* .add-form-modal {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: 1rem;
-  position: relative;
+#add-form-modal {
+  position: fixed;
   top: 50%;
   left: 50%;
   width: 50vw;
-  height: 50vw;
-  transform: translate(-50%, -50%);
-  overflow: hidden;
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.2s ease-in-out;
   z-index: 1;
-} */
+}
+
+#add-form-modal.active {
+  transform: translate(-50%, -50%) scale(1);
+}
 
 #add-form {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   gap: 1rem;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 50vw;
-  transform: translate(-50%, -50%);
-  overflow: hidden;
-  z-index: 1;
+  transform: scale(0);
+}
+
+#add-form-modal.active #add-form {
+  transform: scale(1);
 }
 
 #add-modal-close-button {
-  position: absolute;
+  position: fixed;
+  background: none;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
   top: 1rem;
-  right: 1rem;
-  width: 2rem;
-  height: 2rem;
-  margin-bottom: 1rem;
+  right: 2rem;
+  width: 1rem;
+  height: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
 }
 
 #add-form h2 {
@@ -323,13 +337,20 @@ button {
 }
 
 #overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #2e2e2e;
-  opacity: 0.8;
+  background-color: hsla(0, 0%, 18%, 0.9);
+  transition: 0.2s ease-in-out;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#overlay.active {
+  pointer-events: all;
+  opacity: 1;
 }
 
 .hidden {
@@ -419,17 +440,4 @@ RECIPES
   color: #fff;
   font-style: italic;
   margin-bottom: 0;
-}
-
-body > footer {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  padding: .5rem 4rem;
-  gap: 1rem;
-}
-
-footer p {
-  margin: 0 auto;
 }

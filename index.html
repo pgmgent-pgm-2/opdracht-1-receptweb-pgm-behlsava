@@ -41,8 +41,7 @@
 
         <!-- MAIN -->
         <main class="flex-container">
-          <section class="add-form-modal hidden">
-            <button id="add-modal-close-button">&times;</button>
+          <section id="add-form-modal">
             <form id="add-form">
               <h2>Enter details</h2>
               <input type="text" name="title" placeholder="Dish name" />
@@ -60,7 +59,9 @@
               <button id="add-form-button" class="button--red">Add</button>
             </form>
           </section>
-          <section id="overlay hidden"></section>
+          <section id="overlay">
+            <button id="add-modal-close-button">&times;</button>
+          </section>
           <section class="recipe-section">
             <h1>Get Cooking!</h1>
             <ul id="recipe-list" class="recipes-container">

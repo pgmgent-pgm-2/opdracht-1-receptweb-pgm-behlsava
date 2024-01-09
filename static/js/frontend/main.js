@@ -14,6 +14,7 @@ const $searchForm = document.getElementById("search-form");
 const $searchButton = document.querySelector("#search-form button");
 const $openModalButton = document.querySelector('#add-button');
 const $closeModalButton = document.querySelector('#add-modal-close-button');
+const $addFormModal = document.getElementById('add-form-modal');
 const $addForm = document.getElementById('add-form');
 const $addButton = document.getElementById('add-form-button');
 const $overlay = document.getElementById('overlay');
@@ -41,19 +42,19 @@ function registerListeners() {
     handleSearchFormSubmit($searchForm);
   });
 
+  $addButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    handleAddFormSubmit($addForm);
+  });
+
   $openModalButton.addEventListener('click', (event) => {
     event.preventDefault();
-    showForm();
+    showForm($addFormModal);
   });
 
   $closeModalButton.addEventListener('click', (event) => {
     event.preventDefault();
-    closeForm();
-  });
-
-  $addButton.addEventListener('click', (event) => {
-    event.preventDefault();
-    handleAddFormSubmit($addForm);
+    closeForm($addFormModal);
   });
 }
 
@@ -106,12 +107,18 @@ async function postData(recipe, url) {
   }
 }
 
-function showForm() {
+function showForm(modal) {
+  if (!modal) return;
 
+  modal.classList.add('active');
+  $overlay.classList.add('active');
 }
 
-function closeForm() {
+function closeForm(modal) {
+  if (!modal) return;
 
+  modal.classList.remove('active');
+  $overlay.classList.remove('active');
 }
 
 initialize();
