@@ -20,9 +20,6 @@ async function getRecipes(request, response) {
     // filter based on query parameters
     if (request.query.search) {
       filteredData = splicedData.filter((item) => Object.values(item).toString().toLowerCase().includes(request.query.search));
-      if (filteredData.length === 0) {
-        throw new Error("Could not find any items that match the query.");
-      }
       return response.json(filteredData);
     }
     return response.json(splicedData);

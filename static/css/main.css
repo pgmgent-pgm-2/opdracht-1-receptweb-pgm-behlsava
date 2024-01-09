@@ -30,10 +30,7 @@ h3 {
 
 h2 {
   text-align: center;
-  background-color: #ff2929;
-  color: #FBD9C2;
-  border-radius: 1rem;
-  padding: 0.5rem 1rem;
+  color: #ff2929;
   margin-bottom: 0;
 }
 
@@ -150,6 +147,13 @@ button {
 }
 
 .loading {
+  text-align: center;
+  background-color: #ff2929;
+  color: #FBD9C2;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0;
+  
   text-transform: lowercase;
   font-style: italic;
   font-size: 1rem;
@@ -382,7 +386,7 @@ RECIPES
 
 .recipe-section {
   width: 100%;
-  padding-top: 5vh;
+  padding: 5vh 0;
 }
 
 .recipes-container {

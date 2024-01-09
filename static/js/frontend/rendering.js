@@ -1,5 +1,9 @@
 export function renderData($element, data) {
   $element.innerHTML = '';
+  
+  if (data.length === 0) {
+    $element.innerHTML = `<h2>No recipes found. Try a different query!</h2>`;
+  }
 
   data.forEach(item => {
     const $listItemContainer = document.createElement('li');

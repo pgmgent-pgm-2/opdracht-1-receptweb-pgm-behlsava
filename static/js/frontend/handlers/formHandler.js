@@ -1,12 +1,13 @@
 import { fetchData, postData } from "./dataHandler.js";
 import { renderData } from "../rendering.js";
 import { getParamsString } from "./urlHandler.js";
-import { API_URL, $recipeList } from "../main.js"
-export {handleAddFormSubmit, handleSearchFormSubmit};
+import { API_URL, $recipeList, $overlay } from "../main.js"
+export {handleAddFormSubmit, handleSearchFormSubmit, showForm, closeForm};
 
 async function handleSearchFormSubmit($form) {
   const formData = new FormData($form);
   const search = formData.get('search');
+  if (search.toString().trim().length === 0) location.href = "/";
   let url = new URL(`${location.href}`);
 
   url.searchParams.set("search", search);
@@ -25,4 +26,18 @@ async function handleAddFormSubmit($form) {
     instructions: formData.get('instructions')
   };
   await postData(data, API_URL);
+}
+
+function showForm(modal) {
+  if (!modal) return;
+
+  modal.classList.add('active');
+  $overlay.classList.add('active');
+}
+
+function closeForm(modal) {
+  if (!modal) return;
+
+  modal.classList.remove('active');
+  $overlay.classList.remove('active');
 }

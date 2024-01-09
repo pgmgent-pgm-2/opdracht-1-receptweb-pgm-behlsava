@@ -1,7 +1,7 @@
 import { renderData } from "./rendering.js";
 import { fetchData } from "./handlers/dataHandler.js";
-import { handleSearchFormSubmit, handleAddFormSubmit } from "./handlers/formHandler.js";
-export { API_URL, $recipeList };
+import { handleSearchFormSubmit, handleAddFormSubmit, showForm, closeForm } from "./handlers/formHandler.js";
+export { API_URL, $recipeList, $overlay };
 
 // constants
 const PORT = 3000;
@@ -23,6 +23,7 @@ const $overlay = document.getElementById('overlay');
 
 // functions
 function initialize() {
+  history.pushState({}, null, "/");
   renderData($recipeList, data);
   registerListeners();
 }
@@ -48,20 +49,6 @@ function registerListeners() {
     event.preventDefault();
     closeForm($addFormModal);
   });
-}
-
-function showForm(modal) {
-  if (!modal) return;
-
-  modal.classList.add('active');
-  $overlay.classList.add('active');
-}
-
-function closeForm(modal) {
-  if (!modal) return;
-
-  modal.classList.remove('active');
-  $overlay.classList.remove('active');
 }
 
 initialize();
