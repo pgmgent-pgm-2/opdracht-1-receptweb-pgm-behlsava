@@ -4,7 +4,9 @@ import { getParamsString } from "./handlers/urlHandler.js";
 // constants
 const PORT = 3000;
 const API_URL = `http://localhost:${PORT}/api/recipes`;
-const data = await fetchData(API_URL);
+
+// data
+let data = await fetchData(API_URL);
 
 // elements
 const $recipeList = document.getElementById("recipe-list");
@@ -26,7 +28,7 @@ async function fetchData(url) {
   const response = await fetch(url, {
     method: "GET",
     headers: {
-      "content-type": "application/json"
+      "Content-Type": "application/json"
     }
   });
   const data = await response.json();
@@ -68,36 +70,15 @@ function handleAddFormSubmit($form) {
 
 async function handleSearchFormSubmit($form) {
   const formData = new FormData($form);
-  const query = formData.get('query');
+  const search = formData.get('search');
   const url = new URL(`${location.href}`);
-  console.log(query);
-  url.searchParams.set("q", query);
-  console.log(url.toString());
-  data = await fetchData(url.toString());
+
+  url.searchParams.set("search", search);
+  data = await fetchData(`${API_URL}?${getParamsString(url)}`);
+  
   renderData($recipeList, data);
   history.pushState({}, null, url.toString());
-  // const url = new URL(`${homeUrl}${paramString}`);
-  // getDataBySearchQuery(params);
 }
-
-// async function getDataBySearchQuery(params) {
-//   try {
-//     // const queryString = getParamsString(location.href);
-//     const apiUrl = `${API_URL}/search?${params}`;
-//     console.log(apiUrl);
-//     // const apiUrl = `${API_URL}?${queryString}`;
-//     const response = await fetch(apiUrl);
-//     if (!response.ok) {
-//       throw new Error(`${response.status}`);
-//     }
-//     const data = await response.json();
-//     renderData($recipeList, data);
-//   } catch (error) {
-//     response.status(500).json({
-//       message: error.message,
-//     });
-//   }
-// }
 
 async function postData(recipe, url) {
   try {

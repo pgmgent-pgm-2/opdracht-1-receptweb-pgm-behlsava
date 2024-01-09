@@ -1,6 +1,6 @@
 export {getParamsString};
 
 function getParamsString(url) {
-  const {searchParams} = url;
-  return searchParams.toString();
+  const urlObj = new URL(url);
+  return urlObj.searchParams.toString();
 }

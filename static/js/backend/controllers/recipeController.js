@@ -18,8 +18,8 @@ async function getRecipes(request, response) {
     const splicedData = parsedData.slice(0, 100);
     let filteredData = [];
     // filter based on query parameters
-    if (request.query.q) {
-      filteredData = splicedData.filter((item) => Object.values(item).toString().toLowerCase().includes(request.query.q));
+    if (request.query.search) {
+      filteredData = splicedData.filter((item) => Object.values(item).toString().toLowerCase().includes(request.query.search));
       if (filteredData.length === 0) {
         throw new Error("Could not find any items that match the query.");
       }
