@@ -12,54 +12,70 @@
     <title>ReceptWeb</title>
   </head>
   <body>
-    <!-- HEADER -->
-    <header>
-      <section class="logo-container">
-        <a href="/" class="logo"
-          ><img src="static/media/images/logo.png" alt="ReceptWeb logo" />
-        </a>
-        <strong>Recept<em>Web</em></strong>
-      </section>
-      <ul class="nav-list">
-        <li>
-          <form id="search-form">
-            <input type="text" placeholder="Search recipe..." name="search" />
-            <button id="search-button" class="button--red">Search</button>
-          </form>
-        </li>
-        <li>
-          <button class="button--purple" id="add-button">Add recipe</button>
-        </li>
-      </ul>
-    </header>
+    <section class="page-wrapper">
+      <section class="content-wrapper">
+        <!-- HEADER -->
+        <header>
+          <section class="logo-container">
+            <a href="/" class="logo"
+              ><img src="static/media/images/logo.png" alt="ReceptWeb logo" />
+            </a>
+            <strong>Recept<em>Web</em></strong>
+          </section>
+          <ul class="nav-list">
+            <li>
+              <form id="search-form">
+                <input
+                  type="text"
+                  placeholder="Search recipe..."
+                  name="search"
+                />
+                <button id="search-button" class="button--red">Search</button>
+              </form>
+            </li>
+            <li>
+              <button class="button--purple" id="add-button">Add recipe</button>
+            </li>
+          </ul>
+        </header>
 
-    <!-- MAIN -->
-    <main class="flex-container">
-      <section class="add-form-modal hidden">
-        <button id="add-modal-close-button">&times;</button>
-        <form id="add-form">
-          <h2>Enter details</h2>
-          <input type="text" name="title" placeholder="Dish name">
-          <input type="text" name="servings" placeholder="# of servings">
-          <textarea name="ingredients" placeholder="Ingredients" rows="3"></textarea>
-          <textarea name="instructions" placeholder="Instructions" rows="3"></textarea>
-          <button id="add-form-button" class="button--red">Add</button>
-        </form>
+        <!-- MAIN -->
+        <main class="flex-container">
+          <section class="add-form-modal hidden">
+            <button id="add-modal-close-button">&times;</button>
+            <form id="add-form">
+              <h2>Enter details</h2>
+              <input type="text" name="title" placeholder="Dish name" />
+              <input type="text" name="servings" placeholder="# of servings" />
+              <textarea
+                name="ingredients"
+                placeholder="Ingredients"
+                rows="3"
+              ></textarea>
+              <textarea
+                name="instructions"
+                placeholder="Instructions"
+                rows="3"
+              ></textarea>
+              <button id="add-form-button" class="button--red">Add</button>
+            </form>
+          </section>
+          <section id="overlay hidden"></section>
+          <section class="recipe-section">
+            <h1>Get Cooking!</h1>
+            <ul id="recipe-list" class="recipes-container">
+              <h2 class="loading">Loading...</h2>
+            </ul>
+          </section>
+        </main>
       </section>
-      <section id="overlay hidden"></section>
-      <section>
-        <h1>Get Cooking!</h1>
-        <ul id="recipe-list" class="recipes-container">
-          <h2 class="loading">Loading...</h2>
-        </ul>
-      </section>
-    </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <p>Arteveldehogeschool 2023</p>
-      <p>&copy; Behlül Savaskurt</p>
-    </footer>
+      <!-- FOOTER -->
+      <footer>
+        <p>Arteveldehogeschool 2023</p>
+        <p>&copy; Behlül Savaskurt</p>
+      </footer>
+    </section>
     <script type="module" src="./static/js/frontend/main.js"></script>
   </body>
 </html>
