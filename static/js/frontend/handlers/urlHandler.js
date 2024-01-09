@@ -1,4 +1,4 @@
-export {getParamsString};
+export { getParamsString };
 
 function getParamsString(url) {
   const urlObj = new URL(url);

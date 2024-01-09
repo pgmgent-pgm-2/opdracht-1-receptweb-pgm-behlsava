@@ -1,5 +1,7 @@
 import { renderData } from "./rendering.js";
-import { getParamsString } from "./handlers/urlHandler.js";
+import { fetchData } from "./handlers/dataHandler.js";
+import { handleSearchFormSubmit, handleAddFormSubmit } from "./handlers/formHandler.js";
+export { API_URL, $recipeList };
 
 // constants
 const PORT = 3000;
@@ -25,17 +27,6 @@ function initialize() {
   registerListeners();
 }
 
-async function fetchData(url) {
-  const response = await fetch(url, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json"
-    }
-  });
-  const data = await response.json();
-  return data;
-}
-
 function registerListeners() {
   $searchButton.addEventListener("click", (event) => {
     event.preventDefault();
@@ -45,6 +36,7 @@ function registerListeners() {
   $addButton.addEventListener('click', (event) => {
     event.preventDefault();
     handleAddFormSubmit($addForm);
+    fetchData($recipeList, data);
   });
 
   $openModalButton.addEventListener('click', (event) => {
@@ -56,55 +48,6 @@ function registerListeners() {
     event.preventDefault();
     closeForm($addFormModal);
   });
-}
-
-function handleAddFormSubmit($form) {
-  const formData = new FormData($form);
-  const data = {
-    title: formData.get('title'),
-    ingredients: formData.get('ingredients'),
-    servings: formData.get('servings'),
-    instructions: formData.get('instructions')
-  };
-  postData(data, API_URL);
-}
-
-async function handleSearchFormSubmit($form) {
-  const formData = new FormData($form);
-  const search = formData.get('search');
-  const url = new URL(`${location.href}`);
-
-  url.searchParams.set("search", search);
-  data = await fetchData(`${API_URL}?${getParamsString(url)}`);
-  
-  renderData($recipeList, data);
-  history.pushState({}, null, url.toString());
-}
-
-async function postData(recipe, url) {
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      body: JSON.stringify(recipe),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    if (response.status === 200) {
-      const data = await response.json();
-      alert(`Recipe added: ${data}`);
-      // code om te schrijven naar recipes.json
-    } else {
-      throw new Error(`
-        Something went wrong.
-        Errorcode: ${response.status}
-        `);
-    }
-  } catch (error) {
-    console.error(error.message);
-  } finally {
-    console.log(data);
-  }
 }
 
 function showForm(modal) {

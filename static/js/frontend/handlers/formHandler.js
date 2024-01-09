@@ -1,11 +1,19 @@
-import { getDataByQuery, postData } from "./dataHandler.js";
-import { API_URL } from "../main.js"
+import { fetchData, postData } from "./dataHandler.js";
+import { renderData } from "../rendering.js";
+import { getParamsString } from "./urlHandler.js";
+import { API_URL, $recipeList } from "../main.js"
 export {handleAddFormSubmit, handleSearchFormSubmit};
 
 async function handleSearchFormSubmit($form) {
   const formData = new FormData($form);
-  const query = formData.get("query");
-  await getDataByQuery(API_URL, query);
+  const search = formData.get('search');
+  let url = new URL(`${location.href}`);
+
+  url.searchParams.set("search", search);
+  const data = await fetchData(`${API_URL}?${getParamsString(url)}`);
+  
+  renderData($recipeList, data);
+  history.pushState({}, null, url.toString());
 }
 
 async function handleAddFormSubmit($form) {
