@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
@@ -10,55 +10,72 @@
     <link rel="stylesheet" href="static/css/reset.css" />
     <link rel="stylesheet" href="static/css/main.css" />
     <title>ReceptWeb</title>
-</head>
-<body>
-    <!-- HEADER -->
-    <header>
-      <section class="logo-container">
-        <a href="index.html" class="logo"
-          ><img src="static/media/images/logo.png" alt="ReceptWeb logo" />
-        </a>
-        <strong>Recept<em>Web</em></strong>
+  </head>
+  <body>
+    <section id="page-wrapper">
+      <section id="content-wrapper">
+        <!-- HEADER -->
+        <header>
+          <section class="logo-container">
+            <a href="/" class="logo"
+              ><img src="static/media/images/logo.png" alt="ReceptWeb logo" />
+            </a>
+            <strong>Recept<em>Web</em></strong>
+          </section>
+          <ul class="nav-list">
+            <li>
+              <form id="search-form">
+                <input
+                  type="text"
+                  placeholder="Search recipe..."
+                  name="search"
+                />
+                <button id="search-button" class="button--red">Search</button>
+              </form>
+            </li>
+            <li>
+              <button class="button--purple" id="add-button">Add recipe</button>
+            </li>
+          </ul>
+        </header>
+
+        <!-- MAIN -->
+        <main class="flex-container">
+          <section id="add-form-modal">
+            <form id="add-form">
+              <h2>Enter details</h2>
+              <input type="text" name="title" placeholder="Dish name" />
+              <input type="text" name="servings" placeholder="# of servings" />
+              <textarea
+                name="ingredients"
+                placeholder="Ingredients"
+                rows="3"
+              ></textarea>
+              <textarea
+                name="instructions"
+                placeholder="Instructions"
+                rows="3"
+              ></textarea>
+              <button id="add-form-button" class="button--red">Add</button>
+            </form>
+          </section>
+          
+          <section class="recipe-section">
+            <article id="recipe-detail" class="flex-container">
+              <h2 class="loading">Loading...</h2>
+            </article>
+          </section>
+        </main>
       </section>
-      <ul class="nav-list">
-        <li>
-          <form id="search-form">
-            <input type="text" placeholder="Search recipe..." name="query" />
-            <button id="search-button" class="button--red">Search</button>
-          </form>
-        </li>
-        <li>
-          <button class="button--purple" id="add-button">Add recipe</button>
-        </li>
-      </ul>
-    </header>
-  
-      <!-- MAIN -->
-      <main class="flex-container">
-        <section class="add-form-modal hidden">
-          <button id="add-modal-close-button">&times;</button>
-          <form id="add-form">
-            <h2>Enter details</h2>
-            <input type="text" name="title" placeholder="Dish name">
-            <input type="text" name="servings" placeholder="# of servings">
-            <textarea name="ingredients" placeholder="Ingredients" rows="3"></textarea>
-            <textarea name="instructions" placeholder="Instructions" rows="3"></textarea>
-            <button id="add-form-button" class="button--red">Add</button>
-          </form>
-        </section>
-        <section id="overlay hidden"></section>
-        <section>
-          <h2 class="loading">Loading...</h2>
-        </section>
-      </main>
-  
+      <section id="overlay">
+        <button id="add-modal-close-button">&times;</button>
+      </section>
       <!-- FOOTER -->
       <footer>
-        <p>
-          Arteveldehogeschool 2023
-        </p>
+        <p>Arteveldehogeschool 2023</p>
         <p>&copy; Behlül Savaskurt</p>
       </footer>
-      <script src="./static/js/main.js"></script>
-</body>
+    </section>
+    <script type="module" src="./static/js/frontend/main.js"></script>
+  </body>
 </html>

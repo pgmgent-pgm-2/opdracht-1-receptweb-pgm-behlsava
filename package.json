@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "nodemon ./static/js/backend/server.js",
-    "build": "esbuild main.js --bundle --outfile=out.js"
+    "build": "esbuild ./static/js/frontend/main.js --bundle --minify  --outfile=build.js"
   },
   "repository": {
     "type": "git",

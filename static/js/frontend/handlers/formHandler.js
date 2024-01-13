@@ -7,7 +7,7 @@ export {handleAddFormSubmit, handleSearchFormSubmit, showForm, closeForm};
 async function handleSearchFormSubmit($form) {
   const formData = new FormData($form);
   const search = formData.get('search');
-  if (search.toString().trim().length === 0) location.href = "/";
+  if (search.toString().trim().length === 0 || !search) location.href = "/";
   let url = new URL(`${location.href}`);
 
   url.searchParams.set("search", search);

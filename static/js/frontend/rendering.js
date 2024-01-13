@@ -1,4 +1,6 @@
-export function renderData($element, data) {
+export {renderData, renderItem};
+
+function renderData($element, data) {
   $element.innerHTML = '';
   
   if (data.length === 0) {
@@ -11,7 +13,7 @@ export function renderData($element, data) {
     const $itemTitle = document.createElement('h3');
     const $servings = document.createElement('p');
 
-    $listItem.setAttribute('href', `detail.html/${item.id}`);
+    $listItem.setAttribute('href', `detail.html?id=${item.id}`);
 
     $itemTitle.textContent = item.title;
     $servings.textContent = item.servings;
@@ -21,4 +23,23 @@ export function renderData($element, data) {
     $listItem.appendChild($servings);
     $listItem.appendChild($itemTitle);
   });
+}
+
+function renderItem($element, item) {
+  $element.innerHTML = '';
+
+    const $itemTitle = document.createElement('h1');
+    const $itemIngredients = document.createElement('h4');
+    const $servings = document.createElement('p');
+    const $itemInstructions = document.createElement('p');
+
+    $itemTitle.textContent = item.title;
+    $servings.textContent = item.servings;
+    $itemIngredients.textContent = item.ingredients;
+    $itemInstructions.textContent = item.instructions;
+
+    $element.appendChild($itemTitle);
+    $element.appendChild($itemIngredients);
+    $element.appendChild($servings);
+    $element.appendChild($itemInstructions);
 }
