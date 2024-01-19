@@ -3,7 +3,7 @@ const {
   parseDataFromJSONFile,
   writeParsedDataToJSONFile,
   findObjectInJSONFile,
-  findObjectIndexInJSONFile
+  findObjectIndexInJSONFile,
 } = require("../utils/helpers");
 const path = require("path");
 const recipeFilePath = path.join("static", "data", "recipes.json");
@@ -13,16 +13,25 @@ const { v4: generateUUID } = require("uuid");
 async function getRecipes(request, response) {
   try {
     // read JSON file and parse to array of objects
-    const parsedData = await parseDataFromJSONFile(recipeFilePath, request, response);
+    const parsedData = await parseDataFromJSONFile(
+      recipeFilePath,
+      request,
+      response
+    );
     // get first 100 items of array
-    const splicedData = parsedData.slice(0, 100);
+    const slicedData = parsedData.slice(0, 100);
     let filteredData = [];
     // filter based on query parameters
     if (request.query.search) {
-      filteredData = splicedData.filter((item) => Object.values(item).toString().toLowerCase().includes(request.query.search));
+      filteredData = slicedData.filter((item) =>
+        Object.values(item)
+          .toString()
+          .toLowerCase()
+          .includes(request.query.search)
+      );
       return response.json(filteredData);
     }
-    return response.json(splicedData);
+    return response.json(slicedData);
   } catch (error) {
     response.status(500).json({
       message: error.message,
@@ -34,9 +43,14 @@ async function getRecipes(request, response) {
 async function getRecipeByID(request, response) {
   try {
     const id = getIDFromRequestParameter(request, response);
-    const matchingItem = await findObjectInJSONFile(id, recipeFilePath, request, response);
+    const matchingItem = await findObjectInJSONFile(
+      id,
+      recipeFilePath,
+      request,
+      response
+    );
     if (!matchingItem) {
-      throw new Error('No item was found.');
+      throw new Error("No item was found.");
     }
     return response.json(matchingItem);
   } catch (error) {
@@ -49,21 +63,25 @@ async function getRecipeByID(request, response) {
 // function that checks if an id is already in database and adds item if it is not
 async function addRecipe(request, response) {
   try {
-    const parsedData = await parseDataFromJSONFile(recipeFilePath, request, response);
+    const parsedData = await parseDataFromJSONFile(
+      recipeFilePath,
+      request,
+      response
+    );
     const id = request.body.id;
     if (id) {
-      const filteredID = await parsedData.find(item => item.id === id);
+      const filteredID = await parsedData.find((item) => item.id === id);
       if (filteredID) {
         throw new Error(`Item with ID ${id} already in database.`);
       } else {
         parsedData.push({
-          ...request.body
+          ...request.body,
         });
       }
     } else {
       parsedData.push({
         id: generateUUID(),
-        ...request.body
+        ...request.body,
       });
     }
     writeParsedDataToJSONFile(parsedData, recipeFilePath, request, response);
@@ -78,9 +96,23 @@ async function addRecipe(request, response) {
 async function editRecipe(request, response) {
   try {
     const id = getIDFromRequestParameter(request, response);
-    const parsedData = await parseDataFromJSONFile(recipeFilePath, request, response);
-    const matchingIndex = await findObjectIndexInJSONFile(id, recipeFilePath, request, response);
-    const matchingItem = await findObjectInJSONFile(id, recipeFilePath, request, response);
+    const parsedData = await parseDataFromJSONFile(
+      recipeFilePath,
+      request,
+      response
+    );
+    const matchingIndex = await findObjectIndexInJSONFile(
+      id,
+      recipeFilePath,
+      request,
+      response
+    );
+    const matchingItem = await findObjectInJSONFile(
+      id,
+      recipeFilePath,
+      request,
+      response
+    );
 
     switch (request.method) {
       case "PUT":
@@ -100,7 +132,7 @@ async function editRecipe(request, response) {
         break;
       case "PATCH":
         if (matchingIndex === -1) {
-          throw new Error('Could not find recipe.');
+          throw new Error("Could not find recipe.");
         } else {
           parsedData.splice(matchingIndex, 1, {
             id: matchingItem.id,
@@ -122,8 +154,17 @@ async function editRecipe(request, response) {
 async function removeRecipe(request, response) {
   try {
     const id = getIDFromRequestParameter(request, response);
-    const parsedData = await parseDataFromJSONFile(recipeFilePath, request, response);
-    const matchingIndex = await findObjectIndexInJSONFile(id, recipeFilePath, request, response);
+    const parsedData = await parseDataFromJSONFile(
+      recipeFilePath,
+      request,
+      response
+    );
+    const matchingIndex = await findObjectIndexInJSONFile(
+      id,
+      recipeFilePath,
+      request,
+      response
+    );
 
     if (matchingIndex === -1) {
       throw new Error("Could not find recipe.");
