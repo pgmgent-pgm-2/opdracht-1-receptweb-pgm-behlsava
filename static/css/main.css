@@ -158,6 +158,10 @@ button {
   animation: heartbeat 1.2s infinite;
 }
 
+.no-scroll {
+  overflow: hidden;
+}
+
 .loading {
   text-align: center;
   background-color: #ff2929;

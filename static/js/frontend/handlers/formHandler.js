@@ -31,6 +31,7 @@ async function handleAddFormSubmit($form) {
 function showForm(modal) {
   if (!modal) return;
 
+  document.body.classList.add('no-scroll');
   modal.classList.add('active');
   $overlay.classList.add('active');
 }
@@ -38,6 +39,7 @@ function showForm(modal) {
 function closeForm(modal) {
   if (!modal) return;
 
+  document.body.classList.remove('no-scroll');
   modal.classList.remove('active');
   $overlay.classList.remove('active');
 }
